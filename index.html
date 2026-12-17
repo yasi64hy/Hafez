@@ -1,34 +1,87 @@
-<!doctype html><html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>فال حافظ | دبستان بیرجندی</title>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7b1021">
+<title>فال حافظ شب یلدا | دبستان بیرجندی</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:#28413e;background:linear-gradient(135deg,#e6f7f3,#fff3d9,#eaf6f3)}
-main{width:min(94%,760px);margin:auto;padding:25px 0 40px}header{text-align:center;padding:8px 0 20px}.pome{font-size:50px}.school{color:#527873;font-size:14px;font-weight:bold}h1{color:#086e67;font-size:34px;margin:8px 0}.sub{color:#667b78}
-.card{background:#fffaf0;border:2px solid #d8b873;border-radius:28px;padding:26px 20px;box-shadow:0 18px 50px #216c641f;text-align:center}
-button{font:inherit;border:0;border-radius:16px;padding:14px 23px;margin:5px;cursor:pointer;font-weight:bold;background:#087f78;color:white;box-shadow:0 8px 18px #087f7833}button.secondary{background:#fff;color:#26716f;border:1px solid #b8d8d3;box-shadow:none}
-.result{display:none;margin-top:25px;background:#fffdf8;border:1px solid #e3d0a7;border-radius:23px;padding:24px;text-align:right;animation:up .45s ease}.result.show{display:block}
-@keyframes up{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
-.ribbon{width:max-content;margin:-39px auto 18px;background:#087f78;color:white;padding:7px 22px;border-radius:30px;font-weight:bold}.title{text-align:center;color:#946a2e;font-weight:bold}.poem{font-family:Georgia,"Times New Roman",serif;font-size:20px;line-height:2.25;text-align:center;white-space:pre-line;color:#382e27;margin-top:15px}.meaning{margin-top:20px;padding:17px;border-radius:16px;background:#f0f8f5;line-height:2;color:#50635f}.voice{text-align:center;margin-top:18px}footer{text-align:center;color:#597672;font-size:12px;padding:20px 0}
-.fall{position:fixed;top:-70px;z-index:10;pointer-events:none;animation:drop linear forwards}@keyframes drop{to{transform:translate3d(var(--x),110vh,0) rotate(var(--r));opacity:.15}}
-</style></head><body><main>
-<header><div class="pome">🍎✨</div><div class="school">دبستان دخترانه حاج مهدی بیرجندی</div><h1>فال حافظ</h1><div class="sub">ویژه شب یلدای دبستان بیرجندی</div></header>
-<section class="card"><p>نیتی کنید و سپس روی دکمه بزنید...</p>
-<button id="fal">🍃 دیوان حافظ را بگشا</button><button class="secondary" id="music">♫ پخش موسیقی یلدایی</button>
-<div id="result" class="result"><div class="ribbon">غزل فال شما</div><div id="title" class="title"></div><div id="poem" class="poem"></div>
-<div class="voice"><button class="secondary" id="speak">🔊 خوانش غزل با صدای دستگاه</button></div>
-<div id="meaning" class="meaning"></div></div></section>
-<footer>🌹 با مهر، مدیریت و همکاران دبستان دخترانه حاج مهدی بیرجندی 🌹</footer></main>
-<audio id="audio" src="shabe_toolani.mp3" preload="auto" loop></audio>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;
+background:radial-gradient(circle at 50% 0,#b52a3e 0,#64101f 42%,#21050b 100%);color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background-image:radial-gradient(#fff8 1px,transparent 1px);background-size:35px 35px;opacity:.18;pointer-events:none}
+.wrap{max-width:760px;margin:auto;padding:20px 14px 40px;position:relative}
+.card{background:linear-gradient(145deg,#fff9e9,#f5dfb8);color:#3b1715;border:3px solid #d5a94b;border-radius:28px;
+box-shadow:0 20px 55px #0008;padding:24px;text-align:center;position:relative;overflow:hidden}
+.school{font-size:15px;color:#7a1524;font-weight:700}.year{font-size:12px;color:#9b7040;margin-top:5px}
+h1{font-size:38px;margin:12px 0 3px;color:#861326;text-shadow:0 1px #fff}
+.sub{margin:0 0 18px;color:#6b4634;line-height:2}
+button{border:0;border-radius:18px;background:linear-gradient(#b52a3e,#7b1021);color:white;padding:15px 28px;
+font-size:18px;font-weight:bold;box-shadow:0 8px 18px #68102055;cursor:pointer}
+button:active{transform:scale(.98)}
+.result{display:none;margin-top:20px;background:#fffdf6;border:1px solid #d7bd8a;border-radius:20px;padding:20px;text-align:right}
+.result.show{display:block}.tag{color:#8d622c;font-size:13px;font-weight:bold;margin-bottom:12px}
+.verse{font-family:Georgia,"Times New Roman",serif;font-size:23px;line-height:2.25;text-align:center;color:#351815;white-space:pre-line}
+.interpret{margin-top:18px;padding:15px;border-radius:14px;background:#f8ecd5;line-height:2;color:#594337}
+.footer{margin-top:20px;color:#7d542d;font-size:13px;line-height:2}
+.music{margin:18px 0 0;padding:14px;border-radius:18px;background:#fff6dd;color:#5a3426}
+audio{width:100%;margin-top:10px}
+.fruit{position:fixed;top:-80px;font-size:42px;z-index:5;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+.lantern{font-size:32px;margin:4px}
+.note{font-size:12px;color:#8a6a55;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+  <div class="lantern">🏮 🍎 ❤️ 🍉 ❤️ 🍎 🏮</div>
+  <div class="school">دبستان دخترانه حاج مهدی بیرجندی</div>
+  <div class="year">سال تحصیلی ۱۴۰۶–۱۴۰۵</div>
+  <h1>فال حافظ یلدایی</h1>
+  <p class="sub">نیتی کنید، دلتان را آرام کنید و با یک لمس، دیوان حافظ را بگشایید...</p>
+  <button onclick="fortune()">🍉 دیوان حافظ را بگشا 🍉</button>
+  <div id="result" class="result">
+    <div id="tag" class="tag"></div>
+    <div id="verse" class="verse"></div>
+    <div id="interpret" class="interpret"></div>
+  </div>
+  <div class="music">
+    🎵 <b>موسیقی شب یلدا</b>
+    <audio id="audio" controls preload="metadata">
+      <source src="audio/Shabe-Toolani-Ali-Molaei.mp3" type="audio/mpeg">
+    </audio>
+    <div class="note">اگر فایل MP3 را داخل پوشه audio قرار دهید، موسیقی در همین صفحه پخش می‌شود.</div>
+  </div>
+  <div class="footer">شب یلدا مبارک ❤️<br><b>مدیریت و همکاران دبستان بیرجندی</b><br>با آرزوی شبی پر از مهر، سلامتی و خاطره‌های شیرین برای شما و خانواده عزیزتان</div>
+</div>
+</div>
 <script>
-const fallback=[{"title": "غزل شمارهٔ ۱", "poem": "الا یا ایها الساقی ادر کاسا و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها\n\nبه بوی نافه‌ای کاخر صبا زان طره بگشاید\nز تاب جعد مشکینش چه خون افتاد در دل‌ها\n\nمرا در منزل جانان چه امن عیش چون هر دم\nجرس فریاد می‌دارد که بربندید محمل‌ها\n\nبه می سجاده رنگین کن گرت پیر مغان گوید\nکه سالک بی‌خبر نبود ز راه و رسم منزل‌ها\n\nشب تاریک و بیم موج و گردابی چنین هایل\nکجا دانند حال ما سبکباران ساحل‌ها\n\nهمه کارم ز خود کامی به بدنامی کشید آخر\nنهان کی ماند آن رازی کز او سازند محفل‌ها\n\nحضوری گر همی‌خواهی از او غایب مشو حافظ\nمتی ما تلق من تهوی دع الدنیا و اهملها", "meaning": "این فال نشانه امید و گشایش است؛ اگر در انتظار نتیجه‌ای هستید، با آرامش و پشتکار ادامه دهید."}, {"title": "غزل شمارهٔ ۲", "poem": "صلاح کار کجا و من خراب کجا\nببین تفاوت ره کز کجاست تا به کجا\n\nدلم ز صومعه بگرفت و خرقه سالوس\nکجاست دیر مغان و شراب ناب کجا\n\nچه نسبت است به رندی صلاح و تقوا را\nسماع وعظ کجا نغمه رباب کجا\n\nز روی دوست دل دشمنان چه دریابد\nچراغ مرده کجا شمع آفتاب کجا\n\nچو کحل بینش ما خاک آستان شماست\nکجا رویم بفرما از این جناب کجا\n\nمبین به سیب زنخدان که چاه در راه است\nکجا همی‌روی ای دل بدین شتاب کجا\n\nبشد که یاد خوشش باد روزگار وصال\nخود آن کرشمه کجا رفت و آن عتاب کجا\n\nقرار و خواب ز حافظ طمع مدار ای دوست\nقرار چیست صبوری کدام و خواب کجا", "meaning": "پیام فال، صبر و دوری از شتاب است. چیزی که برایتان ارزشمند است با تصمیم سنجیده به نتیجه بهتری می‌رسد."}, {"title": "غزل شمارهٔ ۳", "poem": "اگر آن ترک شیرازی به دست آرد دل ما را\nبه خال هندویش بخشم سمرقند و بخارا را\n\nبده ساقی می باقی که در جنت نخواهی یافت\nکنار آب رکن آباد و گلگشت مصلا را\n\nفغان کاین لولیان شوخ شیرین کار شهرآشوب\nچنان بردند صبر از دل که ترکان خوان یغما را\n\nز عشق ناتمام ما جمال یار مستغنی است\nبه آب و رنگ و خال و خط چه حاجت روی زیبا را\n\nمن از آن حسن روزافزون که یوسف داشت دانستم\nکه عشق از پرده عصمت برون آرد زلیخا را\n\nاگر دشنام فرمایی و گر نفرین دعا گویم\nجواب تلخ می‌زیبد لب لعل شکرخا را\n\nنصیحت گوش کن جانا که از جان دوست‌تر دارند\nجوانان سعادتمند پند پیر دانا را\n\nحدیث از مطرب و می گو و راز دهر کمتر جو\nکه کس نگشود و نگشاید به حکمت این معما را\n\nغزل گفتی و در سفتی بیا و خوش بخوان حافظ\nکه بر نظم تو افشاند فلک عقد ثریا را", "meaning": "نشانه‌ای از شادی و خبر خوش دیده می‌شود. قدر محبت اطرافیان را بدانید و فرصت‌های تازه را جدی بگیرید."}, {"title": "غزل شمارهٔ ۴", "poem": "صبا به لطف بگو آن غزال رعنا را\nکه سر به کوه و بیابان تو داده‌ای ما را\n\nشکرفروش که عمرش دراز باد چرا\nتفقدی نکند طوطی شکرخا را\n\nغرور حسنت اجازت مگر نداد ای گل\nکه پرسشی نکنی عندلیب شیدا را\n\nبه خلق و لطف توان کرد صید اهل نظر\nبه بند و دام نگیرند مرغ دانا را\n\nندانم از چه سبب رنگ آشنایی نیست\nسهی قدان سیه چشم ماه سیما را\n\nچو با حبیب نشینی و باده پیمایی\nبه یاد دار محبان بادپیما را\n\nجز این قدر نتوان گفت در جمال تو عیب\nکه وضع مهر و وفا نیست روی زیبا را\n\nدر آسمان نه عجب گر به گفته حافظ\nسرود زهره به رقص آورد مسیحا را", "meaning": "این فال از تازگی و شروعی دلنشین می‌گوید؛ راهی که با نیت خوب آغاز شود می‌تواند به خیر و آرامش برسد."}, {"title": "غزل شمارهٔ ۸", "poem": "ساقیا برخیز و درده جام را\nخاک بر سر کن غم ایام را\n\nساغر می بر کفم نه تا ز بر\nبرکشم این دلق ازرق فام را\n\nگر چه بدنامیست نزد عاقلان\nما نمی‌خواهیم ننگ و نام را\n\nباده درده چند از این باد غرور\nخاک بر سر نفس نافرجام را\n\nدود آه سینهٔ نالان من\nسوخت این افسردگان خام را\n\nمحرم راز دل شیدای خود\nکس نمی‌بینم ز خاص و عام را\n\nبا دلارامی مرا خاطر خوش است\nکز دلم یک باره برد آرام را\n\nننگرد دیگر به سرو اندر چمن\nهر که دید آن سرو سیم اندام را\n\nصبر کن حافظ به سختی روز و شب\nعاقبت روزی بیابی کام را", "meaning": "پیام حافظ در این فال، حفظ امید و توجه به داشته‌های ارزشمند زندگی است."}, {"title": "غزل شمارهٔ ۱۱", "poem": "ساقی به نور باده برافروز جام ما\nمطرب بگو که کار جهان شد به کام ما\n\nما در پیاله عکس رخ یار دیده‌ایم\nای بی‌خبر ز لذت شرب مدام ما\n\nهرگز نمیرد آن که دلش زنده شد به عشق\nثبت است بر جریده عالم دوام ما\n\nچندان بود کرشمه و ناز سهی قدان\nکاید به جلوه سرو صنوبرخرام ما\n\nای باد اگر به گلشن احباب بگذری\nزنهار عرضه ده بر جانان پیام ما\n\nگو نام ما ز یاد به عمدا چه می‌بری\nخود آید آن که یاد نیاری ز نام ما\n\nمستی به چشم شاهد دلبند ما خوش است\nزان رو سپرده‌اند به مستی زمام ما\n\nترسم که صرفه‌ای نبرد روز بازخواست\nنان حلال شیخ ز آب حرام ما\n\nحافظ ز دیده دانه اشکی همی‌فشان\nباشد که مرغ وصل کند قصد دام ما\n\nدریای اخضر فلک و کشتی هلال\nهستند غرق نعمت حاجی قوام ما", "meaning": "در این فال، عشق و محبت نماد دلگرمی است؛ یک رفتار مهربانانه می‌تواند حال شما و دیگری را بهتر کند."}];
-const remoteBase="https://cdn.jsdelivr.net/gh/ganjoor/ganjoor-data@main/poets/hafez/ghazal/";
-let current="";
-const audio=document.getElementById("audio");
-document.getElementById("music").onclick=async function(){try{if(audio.paused){await audio.play();this.textContent="Ⅱ توقف موسیقی"}else{audio.pause();this.textContent="♫ پخش موسیقی یلدایی"}}catch(e){alert("برای پخش موسیقی دوباره دکمه را بزنید.")}};
-function rain(){for(let i=0;i<28;i++)setTimeout(()=>{let x=document.createElement("div");x.className="fall";x.textContent=Math.random()>.2?"🍎":"✨";x.style.left=Math.random()*100+"vw";x.style.fontSize=(20+Math.random()*30)+"px";x.style.setProperty("--x",(Math.random()*160-80)+"px");x.style.setProperty("--r",(Math.random()*700-350)+"deg");x.style.animationDuration=(3+Math.random()*3)+"s";document.body.appendChild(x);setTimeout(()=>x.remove(),6500)},i*45)}
-async function remotePoem(){let n=Math.floor(Math.random()*495)+1;let r=await fetch(remoteBase+"sh"+n+".json");if(!r.ok)throw 0;let d=await r.json();let meanings=["این فال نشانه گشایش و خبرهای خوب است. با امید و آرامش مسیر خود را ادامه دهید.","این فال شما را به صبر دعوت می‌کند. عجله نکنید؛ آنچه برای شماست در زمان مناسب خواهد رسید.","در این فال نشانه‌ای از تغییر مثبت دیده می‌شود. فرصت تازه‌ای پیش روی شماست؛ آن را با دقت بررسی کنید.","پیام این فال امید و دلگرمی است. اگر نیتی در دل دارید، با توکل و پشتکار ادامه دهید.","این فال نشان می‌دهد که یک دوره سخت رو به پایان است و آرامش بیشتری در پیش دارید.","در امور عاطفی، گفت‌وگوی صادقانه و مهربانی می‌تواند گرهی را باز کند. از سوءتفاهم دوری کنید.","در کار و تصمیم‌های مهم، شتاب نکنید و قبل از انتخاب نهایی خوب فکر کنید. نتیجه می‌تواند به نفع شما باشد.","این فال نوید موفقیت می‌دهد؛ اما رسیدن به خواسته‌تان به صبر و استمرار نیاز دارد.","گذشته را رها کنید و فرصت‌های تازه را ببینید. اتفاقی مثبت می‌تواند مسیر آینده را تغییر دهد.","حافظ در این فال شما را به اعتماد به خود و حفظ امید دعوت می‌کند. نیت شما ارزش تلاش کردن دارد."];return {title:d.Title||("غزل شمارهٔ "+n),poem:(d.Verses||[]).map(v=>v.Text||"").filter(Boolean).join("\n"),meaning:meanings[n%meanings.length],number:n}}
-
-document.getElementById("fal").onclick=async function(){rain();try{if(audio.paused){await audio.play();document.getElementById("music").textContent="Ⅱ توقف موسیقی"}}catch(e){}let item;try{item=await remotePoem()}catch(e){item=fallback[Math.floor(Math.random()*fallback.length)]}document.getElementById("title").textContent=item.title;current=item.poem;document.getElementById("poem").textContent=item.poem;document.getElementById("meaning").innerHTML="<b>📜 معنی و مفهوم فال:</b><br>"+item.meaning;document.getElementById("result").classList.add("show");document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"})};
-
-document.getElementById("speak").onclick=function(){if(!current)return;if("speechSynthesis" in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(current);u.lang="fa-IR";u.rate=.78;speechSynthesis.speak(u)}else alert("خوانش صوتی در این مرورگر پشتیبانی نمی‌شود.")};(){if(!current)return;if("speechSynthesis" in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(current);u.lang="fa-IR";u.rate=.82;speechSynthesis.speak(u)}else alert("خوانش صوتی در این مرورگر پشتیبانی نمی‌شود.")};
-</script></body></html>
+const fales=[
+["دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند","این فال نوید رهایی از یک نگرانی و آغاز دوره‌ای روشن‌تر را می‌دهد. اگر تصمیمی در دل دارید، با آرامش و امید قدم اول را بردارید؛ گشایش نزدیک است."],
+["صبا به لطف بگو آن غزال رعنا را\nکه سر به کوه و بیابان تو داده‌ای ما را","خبر یا پیامی خوش می‌تواند فضای دل شما را تغییر دهد. در کاری که منتظر نتیجه‌اش هستید صبور باشید و اجازه ندهید عجله تصمیم شما را خراب کند."],
+["دل می‌رود ز دستم صاحب‌دلان خدا را\nدردا که راز پنهان خواهد شد آشکارا","موضوعی که مدت‌ها در دل نگه داشته‌اید به سمت روشن شدن می‌رود. صداقت و گفت‌وگوی آرام می‌تواند گرهی قدیمی را باز کند."],
+["ساقیا برخیز و درده جام را\nخاک بر سر کن غم ایام را","فال شما به رها کردن غم‌های گذشته اشاره دارد. فرصت تازه‌ای برای شادی و آرامش پیش روست؛ گذشته را بیش از اندازه با خود حمل نکنید."],
+["رونق عهد شباب است دگر بستان را\nمی‌رسد مژدهٔ گل بلبل خوش‌الحان را","نشانه‌ای از تازگی، خبر خوب و رونق در زندگی است. کاری که مدتی متوقف مانده می‌تواند دوباره جان بگیرد و نتیجه‌ای دلگرم‌کننده داشته باشد."],
+["هرگز نمیرد آن که دلش زنده شد به عشق\nثبت است بر جریدهٔ عالم دوام ما","محبت و کار نیکی که از دل انجام داده‌اید بی‌اثر نمی‌ماند. قدر رابطه‌های ارزشمند را بدانید و امید خود را حفظ کنید."],
+["ای نسیم سحر آرامگه یار کجاست\nمنزل آن مه عاشق‌کش عیار کجاست","دلتنگی و انتظار در این فال دیده می‌شود، اما نشانه‌های رسیدن خبر یا دیداری خوش نیز وجود دارد. عجله نکنید و به نشانه‌های کوچک توجه کنید."],
+["راهی‌ست راه عشق که هیچش کناره نیست\nآنجا جز آن که جان بسپارند چاره نیست","برای رسیدن به هدفی مهم باید کمی بیشتر دل به راه بدهید. نتیجه با پشتکار و صبر حاصل می‌شود؛ نیمه‌کاره رها کردن، بزرگ‌ترین مانع است."],
+["می‌دمد صبح و کله بست سحاب\nالصبوح الصبوح یا اصحاب","دوره‌ای سنگین رو به پایان است و صبح تازه‌ای در راه است. امیدتان را حفظ کنید؛ اتفاقی که منتظرش هستید می‌تواند زودتر از تصور شما رخ دهد."],
+["گفتم ای سلطان خوبان رحم کن بر این غریب\nگفت در دنبال دل، ره گم کند مسکین غریب","دل شما به دنبال چیزی ارزشمند است. پیش از هر تصمیم، خواسته واقعی خود را روشن کنید؛ وقتی مقصد مشخص شود، راه نیز آسان‌تر پیدا خواهد شد."]
+];
+function fortune(){
+ let i=Math.floor(Math.random()*fales.length), f=fales[i];
+ document.getElementById('tag').textContent='فال شماره '+(i+1)+' · به نیت شما';
+ document.getElementById('verse').textContent=f[0];
+ document.getElementById('interpret').innerHTML='<b>تعبیر فال:</b> '+f[1];
+ document.getElementById('result').classList.add('show');
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function fruit(){
+ const e=document.createElement('div');e.className='fruit';
+ e.textContent=Math.random()>.5?'🍎':'🍎';e.style.left=Math.random()*100+'vw';
+ e.style.animationDuration=(5+Math.random()*6)+'s';e.style.fontSize=(25+Math.random()*28)+'px';
+ document.body.appendChild(e);setTimeout(()=>e.remove(),12000);
+}
+setInterval(fruit,650);
+</script>
+</body></html>
